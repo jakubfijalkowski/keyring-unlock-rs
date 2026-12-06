@@ -2,5 +2,23 @@
 name = "keyring-unlock-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100"
+description = "Unlock the GNOME keyring daemon with a password read from stdin"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/jakubfijalkowski/keyring-unlock-rs"
+readme = "README.md"
+keywords = ["gnome-keyring", "keyring", "unlock", "linux"]
+categories = ["command-line-utilities", "authentication"]
 
 [dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

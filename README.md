@@ -4,6 +4,8 @@ Unlock the GNOME keyring daemon from the command line. Rust rewrite of [gnome-ke
 
 ## Building
 
+Requires the latest stable Rust.
+
 ```sh
 cargo build --release
 ```
@@ -30,13 +32,29 @@ Or interactively (type password, then Ctrl+D):
 keyring-unlock-rs
 ```
 
+Leading and trailing whitespace (such as the trailing newline from a password file) is stripped from the password.
+
 The program exits with code 0 on success and 1 on failure, with an error message printed to stderr.
 
 ## How it works
 
-Connects to the gnome-keyring-daemon control socket (found via `$GNOME_KEYRING_CONTROL/control` or `$XDG_RUNTIME_DIR/keyring/control`) and sends an unlock command with the provided password using the daemon's binary protocol.
+Connects to the gnome-keyring-daemon control socket (the first of `$GNOME_KEYRING_CONTROL/control` and `$XDG_RUNTIME_DIR/keyring/control` that is a Unix socket) and sends an unlock command with the provided password using the daemon's binary protocol.
 
 ## Requirements
 
 - Linux
 - Running gnome-keyring-daemon
+
+## Development
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+CI runs these on every push and pull request.
+
+## License
+
+GPL-3.0-or-later, same as the original [gnome-keyring-unlock](https://codeberg.org/umglurf/gnome-keyring-unlock). See [LICENSE](LICENSE).
